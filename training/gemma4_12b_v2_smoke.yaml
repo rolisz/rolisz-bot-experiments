@@ -1,0 +1,37 @@
+# Historical failed learning-rate smoke test; retained for comparison.
+# Speed and stability check for the v2 recipe before committing to a long run.
+model: models/gemma-4-12B-it-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data_v2
+
+seed: 46
+# All layers at rank 16, versus 8 layers at rank 8 in the first runs.
+num_layers: -1
+batch_size: 1
+grad_accumulation_steps: 1
+grad_checkpoint: true
+iters: 100
+max_seq_length: 1024
+mask_prompt: true
+
+# 1e-5 left the first LoRA runs plateauing early; check stability at 5e-5.
+learning_rate: 5.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 20
+  warmup_init: 1.0e-6
+  arguments: [5.0e-5, 100, 5.0e-6]
+
+val_batches: 25
+steps_per_report: 10
+steps_per_eval: 50
+save_every: 50
+adapter_path: adapters/gemma4-12b-v2-smoke
+clear_cache_threshold: 0
+
+lora_parameters:
+  rank: 16
+  scale: 16.0
+  dropout: 0.0

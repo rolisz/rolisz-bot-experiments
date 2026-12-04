@@ -1,0 +1,43 @@
+# v2 recipe, one epoch over the 25,852-example v2 training set.
+model: models/gemma-4-12B-it-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data_v2
+
+seed: 46
+# All layers at rank 16, versus 8 layers at rank 8 in the first runs.
+num_layers: -1
+batch_size: 1
+grad_accumulation_steps: 1
+grad_checkpoint: true
+iters: 25852
+max_seq_length: 1024
+mask_prompt: true
+
+# 5e-5 diverged after warmup (pad-token output by step 1000). In 400-step tests,
+# 1e-5 beat 2e-5 on val loss (3.33 vs 3.50) with cleaner samples.
+learning_rate: 1.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 200
+  warmup_init: 1.0e-6
+  arguments: [1.0e-5, 25852, 1.0e-6]
+
+val_batches: 100
+steps_per_report: 50
+steps_per_eval: 1000
+save_every: 1000
+adapter_path: adapters/gemma4-12b-v2-epoch-lr1e-5
+clear_cache_threshold: 0
+
+report_to: wandb
+project_name: rolisz-bot
+wandb_group: gemma4-12b-it
+wandb_tags: [v2, lora-r16-all, 1024tok]
+wandb_notes: "Gemma 4 12B-it, one epoch on v2 data: chat header, media placeholders, ack cap, delay filter. Non-thinking template patch. lr 1e-5 (5e-5 diverged)."
+
+lora_parameters:
+  rank: 16
+  scale: 16.0
+  dropout: 0.0

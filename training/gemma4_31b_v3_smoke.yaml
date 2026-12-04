@@ -1,0 +1,34 @@
+# v3 smoke test: 10 steps on Gemma 4 31B-it-4bit with cleaned Luna-distilled RO/EN dated data.
+model: models/gemma-4-31b-it-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data_v3_gemma4_31b
+
+seed: 42
+num_layers: -1
+batch_size: 2
+grad_accumulation_steps: 2
+grad_checkpoint: true
+iters: 15
+max_seq_length: 1024
+mask_prompt: true
+
+learning_rate: 3.0e-6
+lr_schedule:
+  name: cosine_decay
+  warmup: 5
+  warmup_init: 3.0e-7
+  arguments: [3.0e-6, 15, 3.0e-7]
+
+val_batches: 10
+steps_per_report: 5
+steps_per_eval: 15
+save_every: 15
+adapter_path: adapters/gemma4-31b-v3-smoke
+clear_cache_threshold: 0
+
+lora_parameters:
+  rank: 8
+  scale: 8.0
+  dropout: 0.05

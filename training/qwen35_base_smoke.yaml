@@ -1,0 +1,29 @@
+model: models/Qwen3.5-4B-Base-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data
+seed: 42
+
+# Qwen3.5's Gated DeltaNet backward pass is currently slow in MLX. This short
+# run validates model loading, chat formatting, memory use, and throughput
+# before we launch an hours-long experiment.
+num_layers: 8
+batch_size: 1
+grad_accumulation_steps: 1
+iters: 100
+max_seq_length: 512
+mask_prompt: true
+
+learning_rate: 5.0e-5
+val_batches: 10
+steps_per_report: 5
+steps_per_eval: 50
+save_every: 50
+adapter_path: adapters/qwen35-base-smoke-nosystem
+clear_cache_threshold: 0
+
+lora_parameters:
+  rank: 8
+  scale: 16.0
+  dropout: 0.0

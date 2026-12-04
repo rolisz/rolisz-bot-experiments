@@ -1,0 +1,41 @@
+# v3 overnight run: Qwen3.8-27B-4bit context-distilled from Luna + 5-shot (2,990 RO/EN examples, 2 epochs).
+model: models/Qwen3.8-27B-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data_v3
+
+seed: 42
+num_layers: -1
+batch_size: 4
+grad_accumulation_steps: 1
+grad_checkpoint: true
+# 2,990 examples / 4 = 748 steps/epoch -> 1,496 steps = 2 epochs.
+iters: 1496
+max_seq_length: 1024
+mask_prompt: true
+
+learning_rate: 1.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 60
+  warmup_init: 1.0e-6
+  arguments: [1.0e-5, 1496, 1.0e-6]
+
+val_batches: 50
+steps_per_report: 10
+steps_per_eval: 150
+save_every: 250
+adapter_path: adapters/qwen38-27b-v3-distill
+clear_cache_threshold: 0
+
+report_to: wandb
+project_name: rolisz-bot
+wandb_group: qwen38-27b
+wandb_tags: [v3, distill-luna, ro-en, lora-r16-all, batch4, 1024tok]
+wandb_notes: "Qwen3.8-27B-4bit, 2 epochs on v3 RO/EN dated cross-session Luna-distilled data (2458 Luna + 532 clean real), context-distilled (header + live turns only), non-thinking template patch, lr 1e-5, dropout 0.05."
+
+lora_parameters:
+  rank: 16
+  scale: 16.0
+  dropout: 0.05

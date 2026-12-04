@@ -1,0 +1,42 @@
+# v3 full run: Gemma 4 31B-it-4bit context-distilled from Luna + 5-shot (2,962 RO/EN examples, 1 full epoch).
+# Smoke verified: lr 1e-5/r16 caused repetition loops; lr 3e-6/r8/scale 8 is completely clean & stable.
+model: models/gemma-4-31b-it-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data_v3_gemma4_31b
+
+seed: 42
+num_layers: -1
+batch_size: 2
+grad_accumulation_steps: 2
+grad_checkpoint: true
+# 2,962 examples / batch 2 = 1,481 micro-steps = 1 full epoch (~6-6.5h on M4 Max).
+iters: 1480
+max_seq_length: 1024
+mask_prompt: true
+
+learning_rate: 3.0e-6
+lr_schedule:
+  name: cosine_decay
+  warmup: 80
+  warmup_init: 3.0e-7
+  arguments: [3.0e-6, 1480, 3.0e-7]
+
+val_batches: 25
+steps_per_report: 20
+steps_per_eval: 200
+save_every: 200
+adapter_path: adapters/gemma4-31b-v3-distill
+clear_cache_threshold: 0
+
+report_to: wandb
+project_name: rolisz-bot
+wandb_group: gemma4-31b-it
+wandb_tags: [v3, distill-luna, ro-en, lora-r8-all, lr3e-6, batch2x2, 1024tok]
+wandb_notes: "Gemma 4 31B-it-4bit, 1 full epoch on cleaned v3 RO/EN dated cross-session Luna-distilled data (2436 Luna + 526 clean real), context-distilled (header + live turns only), non-thinking template patch, lr 3e-6, rank 8, scale 8, dropout 0.05."
+
+lora_parameters:
+  rank: 8
+  scale: 8.0
+  dropout: 0.05

@@ -1,0 +1,41 @@
+# v3 overnight run: Gemma 4 12B-it-4bit context-distilled from Luna + 5-shot (2,962 RO/EN examples, 2 epochs).
+model: models/gemma-4-12B-it-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data_v3_gemma4
+
+seed: 42
+num_layers: -1
+batch_size: 4
+grad_accumulation_steps: 1
+grad_checkpoint: true
+# 2,962 clean examples / 4 = 740 steps/epoch -> 1,480 steps = 2 epochs (~6.5h overnight on M4 Max).
+iters: 1480
+max_seq_length: 1024
+mask_prompt: true
+
+learning_rate: 1.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 60
+  warmup_init: 1.0e-6
+  arguments: [1.0e-5, 1480, 1.0e-6]
+
+val_batches: 25
+steps_per_report: 20
+steps_per_eval: 200
+save_every: 200
+adapter_path: adapters/gemma4-12b-v3-distill
+clear_cache_threshold: 0
+
+report_to: wandb
+project_name: rolisz-bot
+wandb_group: gemma4-12b-it
+wandb_tags: [v3, distill-luna, ro-en, lora-r16-all, batch4, 1024tok]
+wandb_notes: "Gemma 4 12B-it, 2 epochs on v3 RO/EN dated cross-session Luna-distilled data (2436 Luna + 526 selected real), context-distilled (header + live turns only), batch 4, lr 1e-5, dropout 0.05."
+
+lora_parameters:
+  rank: 16
+  scale: 16.0
+  dropout: 0.05

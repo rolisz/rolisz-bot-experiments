@@ -1,0 +1,146 @@
+{
+  "set_id": "rating_v4_31b",
+  "ratings": {
+    "case_001": {
+      "gemma_31b_v3": "send"
+    },
+    "case_002": {
+      "gemma_31b_v3": "send"
+    },
+    "case_004": {
+      "gemma_31b_v3": "send"
+    },
+    "case_005": {
+      "gemma_31b_v3": "send"
+    },
+    "case_006": {
+      "gemma_31b_v3": "send"
+    },
+    "case_007": {
+      "gemma_31b_v3": "no"
+    },
+    "case_008": {
+      "gemma_31b_v3": "send"
+    },
+    "case_009": {
+      "gemma_31b_v3": "send"
+    },
+    "case_010": {
+      "gemma_31b_v3": "send"
+    },
+    "case_012": {
+      "gemma_31b_v3": "send"
+    },
+    "case_014": {
+      "gemma_31b_v3": "no"
+    },
+    "case_016": {
+      "gemma_31b_v3": "send"
+    },
+    "case_017": {
+      "gemma_31b_v3": "send"
+    },
+    "case_019": {
+      "gemma_31b_v3": "send"
+    },
+    "case_020": {
+      "gemma_31b_v3": "no"
+    },
+    "case_022": {
+      "gemma_31b_v3": "send"
+    },
+    "case_023": {
+      "gemma_31b_v3": "no"
+    },
+    "case_024": {
+      "gemma_31b_v3": "send"
+    },
+    "case_026": {
+      "gemma_31b_v3": "send"
+    },
+    "case_027": {
+      "gemma_31b_v3": "no"
+    },
+    "case_028": {
+      "gemma_31b_v3": "no"
+    },
+    "case_029": {
+      "gemma_31b_v3": "send"
+    },
+    "case_031": {
+      "gemma_31b_v3": "send"
+    },
+    "case_032": {
+      "gemma_31b_v3": "no"
+    },
+    "case_033": {
+      "gemma_31b_v3": "no"
+    },
+    "case_034": {
+      "gemma_31b_v3": "send"
+    },
+    "case_035": {
+      "gemma_31b_v3": "no"
+    },
+    "case_037": {
+      "gemma_31b_v3": "no"
+    },
+    "case_038": {
+      "gemma_31b_v3": "send"
+    },
+    "case_040": {
+      "gemma_31b_v3": "no"
+    },
+    "case_042": {
+      "gemma_31b_v3": "no"
+    },
+    "case_043": {
+      "gemma_31b_v3": "no"
+    },
+    "case_044": {
+      "gemma_31b_v3": "no"
+    },
+    "case_045": {
+      "gemma_31b_v3": "send"
+    },
+    "case_046": {
+      "gemma_31b_v3": "send"
+    },
+    "case_047": {
+      "gemma_31b_v3": "send"
+    },
+    "case_049": {
+      "gemma_31b_v3": "send"
+    },
+    "case_051": {
+      "gemma_31b_v3": "send"
+    },
+    "case_052": {
+      "gemma_31b_v3": "send"
+    },
+    "case_053": {
+      "gemma_31b_v3": "send"
+    },
+    "case_054": {
+      "gemma_31b_v3": "send"
+    },
+    "case_055": {
+      "gemma_31b_v3": "no"
+    },
+    "case_056": {
+      "gemma_31b_v3": "send"
+    },
+    "case_057": {
+      "gemma_31b_v3": "send"
+    },
+    "case_058": {
+      "gemma_31b_v3": "send"
+    },
+    "case_059": {
+      "gemma_31b_v3": "no"
+    },
+    "case_060": {
+      "gemma_31b_v3": "send"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+[01.01.2026, 12:00:00] Friend A: Want to meet at the park?
+[01.01.2026, 12:01:00] Roland Szabo: Sure, after lunch works for me.
+[01.01.2026, 12:02:00] Friend A: Shall we bring coffee?
+[01.01.2026, 12:03:00] Roland Szabo: Yes, I can bring two cups.
+[01.01.2026, 12:04:00] Friend A: One o clock by the main gate?
+[01.01.2026, 12:05:00] Roland Szabo: Perfect, see you at the main gate.
+[02.01.2026, 12:00:00] Friend A: Want to meet at the park?
+[02.01.2026, 12:01:00] Roland Szabo: Sure, after lunch works for me.
+[02.01.2026, 12:02:00] Friend A: Shall we bring coffee?
+[02.01.2026, 12:03:00] Roland Szabo: Yes, I can bring two cups.
+[02.01.2026, 12:04:00] Friend A: One o clock by the main gate?
+[02.01.2026, 12:05:00] Roland Szabo: Perfect, see you at the main gate.
+[03.01.2026, 12:00:00] Friend A: Want to meet at the park?
+[03.01.2026, 12:01:00] Roland Szabo: Sure, after lunch works for me.
+[03.01.2026, 12:02:00] Friend A: Shall we bring coffee?
+[03.01.2026, 12:03:00] Roland Szabo: Yes, I can bring two cups.
+[03.01.2026, 12:04:00] Friend A: One o clock by the main gate?
+[03.01.2026, 12:05:00] Roland Szabo: Perfect, see you at the main gate.
+[04.01.2026, 12:00:00] Friend A: Want to meet at the park?
+[04.01.2026, 12:01:00] Roland Szabo: Sure, after lunch works for me.
+[04.01.2026, 12:02:00] Friend A: Shall we bring coffee?
+[04.01.2026, 12:03:00] Roland Szabo: Yes, I can bring two cups.
+[04.01.2026, 12:04:00] Friend A: One o clock by the main gate?
+[04.01.2026, 12:05:00] Roland Szabo: Perfect, see you at the main gate.
+[05.01.2026, 12:00:00] Friend A: Want to meet at the park?
+[05.01.2026, 12:01:00] Roland Szabo: Sure, after lunch works for me.
+[05.01.2026, 12:02:00] Friend A: Shall we bring coffee?
+[05.01.2026, 12:03:00] Roland Szabo: Yes, I can bring two cups.
+[05.01.2026, 12:04:00] Friend A: One o clock by the main gate?
+[05.01.2026, 12:05:00] Roland Szabo: Perfect, see you at the main gate.
+[06.01.2026, 12:00:00] Friend A: Want to meet at the park?
+[06.01.2026, 12:01:00] Roland Szabo: Sure, after lunch works for me.
+[06.01.2026, 12:02:00] Friend A: Shall we bring coffee?
+[06.01.2026, 12:03:00] Roland Szabo: Yes, I can bring two cups.
+[06.01.2026, 12:04:00] Friend A: One o clock by the main gate?
+[06.01.2026, 12:05:00] Roland Szabo: Perfect, see you at the main gate.
+[07.01.2026, 12:00:00] Friend A: Want to meet at the park?
+[07.01.2026, 12:01:00] Roland Szabo: Sure, after lunch works for me.
+[07.01.2026, 12:02:00] Friend A: Shall we bring coffee?
+[07.01.2026, 12:03:00] Roland Szabo: Yes, I can bring two cups.
+[07.01.2026, 12:04:00] Friend A: One o clock by the main gate?
+[07.01.2026, 12:05:00] Roland Szabo: Perfect, see you at the main gate.
+[08.01.2026, 12:00:00] Friend A: Want to meet at the park?
+[08.01.2026, 12:01:00] Roland Szabo: Sure, after lunch works for me.
+[08.01.2026, 12:02:00] Friend A: Shall we bring coffee?
+[08.01.2026, 12:03:00] Roland Szabo: Yes, I can bring two cups.
+[08.01.2026, 12:04:00] Friend A: One o clock by the main gate?
+[08.01.2026, 12:05:00] Roland Szabo: Perfect, see you at the main gate.

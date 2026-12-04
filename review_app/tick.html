@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tick every sampled reply Roland would send." />
+    <title>Which Would You Send?</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="rate.css?v=2" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Back to Roland or Robot">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>
+          <strong>Which would you send?</strong>
+          <small>Best-of-8 review</small>
+        </span>
+      </a>
+      <div id="saveState" class="model-pill"><span></span> Loading…</div>
+    </header>
+
+    <main>
+      <section id="rateView" class="quiz-view" hidden>
+        <div class="progress-shell" aria-label="Review progress">
+          <div class="progress-meta">
+            <span id="progressLabel">Case 1</span>
+            <span id="ratedLabel">0 cases done</span>
+          </div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+
+        <div class="case-heading">
+          <div>
+            <span id="conversationLabel" class="eyebrow">Conversation</span>
+            <h1>Tick every reply you'd send</h1>
+            <p id="momentLabel" class="moment"></p>
+          </div>
+          <span id="caseNumber" class="case-number">01</span>
+        </div>
+
+        <section class="context-panel" aria-labelledby="contextTitle">
+          <div class="panel-title-row">
+            <h2 id="contextTitle">Conversation so far</h2>
+            <span>Your next message is below</span>
+          </div>
+          <div id="conversation" class="conversation"></div>
+        </section>
+
+        <section id="replies" class="replies" aria-label="Candidate replies"></section>
+
+        <label class="notes-field" for="notes">
+          <span>Optional note</span>
+          <textarea id="notes" rows="2" placeholder="Anything that stood out?"></textarea>
+        </label>
+
+        <footer class="case-footer">
+          <button id="backButton" class="button secondary" type="button">← Back</button>
+          <span class="keyboard-hint">
+            <kbd>1</kbd>–<kbd>8</kbd> tick / untick · <kbd>Enter</kbd> done (nothing ticked = none) · <kbd>←</kbd> back
+          </span>
+          <button id="nextButton" class="button primary" type="button">None of these →</button>
+        </footer>
+      </section>
+
+      <section id="resultsView" class="results-view" hidden>
+        <div class="results-hero">
+          <span class="eyebrow">All cases done</span>
+          <h1>Is there a good reply in there?</h1>
+          <p>Every reply here was sampled from the same fine-tuned model. A case counts if you ticked at least one sample from that group.</p>
+        </div>
+        <section class="context-panel">
+          <div class="panel-title-row"><h2>Sendable</h2><span id="resultsCount"></span></div>
+          <div class="table-wrap"><table id="sourceTable" class="rating-table"></table></div>
+        </section>
+        <div class="results-actions">
+          <button id="reviewButton" class="button secondary" type="button">Go back through cases</button>
+          <button id="downloadButton" class="button primary" type="button">Download ticks JSON</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="tick.private.js"></script>
+    <script src="tick.js?v=2"></script>
+  </body>
+</html>

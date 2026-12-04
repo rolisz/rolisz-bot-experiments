@@ -1,0 +1,20 @@
+{
+  "conversations": 12,
+  "parsed_messages": 180906,
+  "target_author_messages": 87645,
+  "v1_training_before_cap": 35290,
+  "v1_training_after_cap": 23199,
+  "v2_training_after_filters": 25852,
+  "v3_training_rows": 2962,
+  "v3_teacher_targets": 2436,
+  "v3_real_targets": 526,
+  "v3_validation_rows": 215,
+  "one_turn_contexts": {
+    "v2_training": 4698,
+    "v2_training_total": 25852,
+    "fresh_eval": 61,
+    "fresh_eval_total": 300,
+    "human_review": 15,
+    "human_review_total": 60
+  }
+}

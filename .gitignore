@@ -1,0 +1,35 @@
+# Python and local environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Personal source exports and generated conversation data
+/chats/
+private/
+artifacts/
+*.txt
+!examples/chats/*.txt
+review_app/*.private.js
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+*.zip
+*.vcf
+*.log
+
+# Downloaded weights, trained adapters and telemetry
+models/
+adapters/
+runs/
+wandb/
+*.safetensors
+*.gguf

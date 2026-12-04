@@ -1,0 +1,39 @@
+model: models/gemma-4-E4B-it-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data_gemma4_e4b_it
+
+# Match the successful Qwen instruction-tuned run for a controlled comparison.
+seed: 45
+num_layers: 8
+batch_size: 1
+grad_accumulation_steps: 1
+iters: 10000
+max_seq_length: 512
+mask_prompt: true
+
+learning_rate: 1.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 100
+  warmup_init: 1.0e-6
+  arguments: [1.0e-5, 10000, 1.0e-6]
+
+val_batches: 100
+steps_per_report: 50
+steps_per_eval: 500
+save_every: 500
+adapter_path: adapters/gemma4-e4b-it-10k
+clear_cache_threshold: 0
+
+report_to: wandb
+project_name: rolisz-bot
+wandb_group: gemma4-e4b-it
+wandb_tags: [v1, lora-r8-8layers, thinking-mismatch]
+wandb_notes: "Gemma 4 E4B-it, 10k steps; blind review 14/24. Trained in thinking mode, evaluated non-thinking."
+
+lora_parameters:
+  rank: 8
+  scale: 16.0
+  dropout: 0.0

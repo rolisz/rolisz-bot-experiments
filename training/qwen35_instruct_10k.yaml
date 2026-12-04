@@ -1,0 +1,41 @@
+model: models/Qwen3.5-4B-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data_instruct
+
+# Keep this run independent of the base-model run for a clean comparison.
+seed: 44
+num_layers: 8
+batch_size: 1
+grad_accumulation_steps: 1
+iters: 10000
+max_seq_length: 512
+mask_prompt: true
+
+# A lower peak LR preserves the post-trained model's existing conversational
+# behavior while adapting its voice to Roland's messages.
+learning_rate: 1.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 100
+  warmup_init: 1.0e-6
+  arguments: [1.0e-5, 10000, 1.0e-6]
+
+val_batches: 100
+steps_per_report: 50
+steps_per_eval: 500
+save_every: 500
+adapter_path: adapters/qwen35-instruct-10k
+clear_cache_threshold: 0
+
+report_to: wandb
+project_name: rolisz-bot
+wandb_group: qwen35-4b-instruct
+wandb_tags: [v1, lora-r8-8layers]
+wandb_notes: "Qwen3.5-4B instruct, 10k steps; blind review 9/24."
+
+lora_parameters:
+  rank: 8
+  scale: 16.0
+  dropout: 0.0

@@ -1,0 +1,48 @@
+[01.01.2026, 12:00:00] Friend B: Mergem la o plimbare?
+[01.01.2026, 12:01:00] Roland Szabo: Da, dupa pranz ar fi bine.
+[01.01.2026, 12:02:00] Friend B: Aduc eu cafeaua?
+[01.01.2026, 12:03:00] Roland Szabo: Sigur, eu aduc doua cani.
+[01.01.2026, 12:04:00] Friend B: Ne vedem la intrare la unu?
+[01.01.2026, 12:05:00] Roland Szabo: Perfect, ne vedem acolo la unu.
+[02.01.2026, 12:00:00] Friend B: Mergem la o plimbare?
+[02.01.2026, 12:01:00] Roland Szabo: Da, dupa pranz ar fi bine.
+[02.01.2026, 12:02:00] Friend B: Aduc eu cafeaua?
+[02.01.2026, 12:03:00] Roland Szabo: Sigur, eu aduc doua cani.
+[02.01.2026, 12:04:00] Friend B: Ne vedem la intrare la unu?
+[02.01.2026, 12:05:00] Roland Szabo: Perfect, ne vedem acolo la unu.
+[03.01.2026, 12:00:00] Friend B: Mergem la o plimbare?
+[03.01.2026, 12:01:00] Roland Szabo: Da, dupa pranz ar fi bine.
+[03.01.2026, 12:02:00] Friend B: Aduc eu cafeaua?
+[03.01.2026, 12:03:00] Roland Szabo: Sigur, eu aduc doua cani.
+[03.01.2026, 12:04:00] Friend B: Ne vedem la intrare la unu?
+[03.01.2026, 12:05:00] Roland Szabo: Perfect, ne vedem acolo la unu.
+[04.01.2026, 12:00:00] Friend B: Mergem la o plimbare?
+[04.01.2026, 12:01:00] Roland Szabo: Da, dupa pranz ar fi bine.
+[04.01.2026, 12:02:00] Friend B: Aduc eu cafeaua?
+[04.01.2026, 12:03:00] Roland Szabo: Sigur, eu aduc doua cani.
+[04.01.2026, 12:04:00] Friend B: Ne vedem la intrare la unu?
+[04.01.2026, 12:05:00] Roland Szabo: Perfect, ne vedem acolo la unu.
+[05.01.2026, 12:00:00] Friend B: Mergem la o plimbare?
+[05.01.2026, 12:01:00] Roland Szabo: Da, dupa pranz ar fi bine.
+[05.01.2026, 12:02:00] Friend B: Aduc eu cafeaua?
+[05.01.2026, 12:03:00] Roland Szabo: Sigur, eu aduc doua cani.
+[05.01.2026, 12:04:00] Friend B: Ne vedem la intrare la unu?
+[05.01.2026, 12:05:00] Roland Szabo: Perfect, ne vedem acolo la unu.
+[06.01.2026, 12:00:00] Friend B: Mergem la o plimbare?
+[06.01.2026, 12:01:00] Roland Szabo: Da, dupa pranz ar fi bine.
+[06.01.2026, 12:02:00] Friend B: Aduc eu cafeaua?
+[06.01.2026, 12:03:00] Roland Szabo: Sigur, eu aduc doua cani.
+[06.01.2026, 12:04:00] Friend B: Ne vedem la intrare la unu?
+[06.01.2026, 12:05:00] Roland Szabo: Perfect, ne vedem acolo la unu.
+[07.01.2026, 12:00:00] Friend B: Mergem la o plimbare?
+[07.01.2026, 12:01:00] Roland Szabo: Da, dupa pranz ar fi bine.
+[07.01.2026, 12:02:00] Friend B: Aduc eu cafeaua?
+[07.01.2026, 12:03:00] Roland Szabo: Sigur, eu aduc doua cani.
+[07.01.2026, 12:04:00] Friend B: Ne vedem la intrare la unu?
+[07.01.2026, 12:05:00] Roland Szabo: Perfect, ne vedem acolo la unu.
+[08.01.2026, 12:00:00] Friend B: Mergem la o plimbare?
+[08.01.2026, 12:01:00] Roland Szabo: Da, dupa pranz ar fi bine.
+[08.01.2026, 12:02:00] Friend B: Aduc eu cafeaua?
+[08.01.2026, 12:03:00] Roland Szabo: Sigur, eu aduc doua cani.
+[08.01.2026, 12:04:00] Friend B: Ne vedem la intrare la unu?
+[08.01.2026, 12:05:00] Roland Szabo: Perfect, ne vedem acolo la unu.

@@ -1,0 +1,41 @@
+# 400-step learning-rate check for the v2 recipe; 5e-5 diverged right after warmup.
+model: models/gemma-4-12B-it-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data_v2
+
+seed: 46
+# All layers at rank 16, versus 8 layers at rank 8 in the first runs.
+num_layers: -1
+batch_size: 1
+grad_accumulation_steps: 1
+grad_checkpoint: true
+iters: 400
+max_seq_length: 1024
+mask_prompt: true
+
+learning_rate: 1.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 100
+  warmup_init: 1.0e-6
+  arguments: [1.0e-5, 400, 1.0e-6]
+
+val_batches: 50
+steps_per_report: 25
+steps_per_eval: 100
+save_every: 400
+adapter_path: adapters/gemma4-12b-v2-lr1e-5
+clear_cache_threshold: 0
+
+report_to: wandb
+project_name: rolisz-bot
+wandb_group: gemma4-12b-it
+wandb_tags: [lr-sweep, v2, lora-r16-all, 1024tok]
+wandb_notes: "400-step learning-rate check at 1e-5 (5e-5 diverged)."
+
+lora_parameters:
+  rank: 16
+  scale: 16.0
+  dropout: 0.0

@@ -1,0 +1,30 @@
+{
+  "hardware": "Apple M4 Max",
+  "memory_unit": "decimal GB reported by the MLX framework",
+  "runs": {
+    "gemma4-12b-v2-b8-epoch": {
+      "runtime_hours": 20.2458482684375,
+      "peak_memory_decimal_gb": 31.494434612,
+      "iterations": 3232,
+      "final_logged_val_loss": 2.744619846343994
+    },
+    "gemma4-12b-v2-epoch-lr1e-5": {
+      "runtime_hours": 13.209974167523054,
+      "peak_memory_decimal_gb": 11.028659542,
+      "iterations": 25852,
+      "final_logged_val_loss": 2.7852189540863037
+    },
+    "gemma4-12b-v3-distill": {
+      "runtime_hours": 5.931438429976945,
+      "peak_memory_decimal_gb": 20.197903732,
+      "iterations": 1480,
+      "final_logged_val_loss": 1.8245099782943726
+    },
+    "gemma4-31b-v3-distill": {
+      "runtime_hours": 6.685718251088056,
+      "peak_memory_decimal_gb": 26.999741104,
+      "iterations": 1480,
+      "final_logged_val_loss": 1.8773914575576782
+    }
+  }
+}

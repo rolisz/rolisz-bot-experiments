@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A private blind review of Roland-style WhatsApp models." />
+    <title>Roland or Robot?</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Roland or Robot home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>
+          <strong>Roland or Robot?</strong>
+          <small>WhatsApp style test</small>
+        </span>
+      </a>
+      <div class="model-pill"><span></span> Luna + Qwen · blind</div>
+    </header>
+
+    <main>
+      <nav class="workspace-switch" aria-label="App section">
+        <button class="workspace-button active" type="button" data-workspace="review" aria-pressed="true">
+          Blind review
+        </button>
+        <button class="workspace-button" type="button" data-workspace="builder" aria-pressed="false">
+          Try the bot
+        </button>
+        <a class="workspace-button" href="rate.html">Rate replies</a>
+        <a class="workspace-button" href="tick.html">Best of 8</a>
+      </nav>
+
+      <section id="loadingView" class="loading-card">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading private review cases…</p>
+      </section>
+
+      <section id="quizView" class="quiz-view" hidden>
+        <nav id="modeSwitch" class="mode-switch" aria-label="Evaluation set"></nav>
+        <p id="modeDescription" class="mode-description"></p>
+
+        <div class="progress-shell" aria-label="Review progress">
+          <div class="progress-meta">
+            <span id="progressLabel">Case 1 of 25</span>
+            <span id="answeredLabel">0 answered</span>
+          </div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+
+        <div class="case-heading">
+          <div>
+            <span id="conversationLabel" class="eyebrow">Conversation</span>
+            <h1>Which reply sounds more like you?</h1>
+            <p id="modeHint">Pick instinctively. The source stays hidden until the end.</p>
+          </div>
+          <span id="caseNumber" class="case-number">01</span>
+        </div>
+
+        <section class="context-panel" aria-labelledby="contextTitle">
+          <div class="panel-title-row">
+            <h2 id="contextTitle">Conversation context</h2>
+            <span>Earlier messages</span>
+          </div>
+          <div id="conversation" class="conversation"></div>
+        </section>
+
+        <section class="choices" aria-label="Candidate replies">
+          <button id="choiceA" class="choice-card" type="button" data-choice="A" aria-pressed="false">
+            <span class="choice-letter">A</span>
+            <span class="choice-copy"></span>
+            <span class="choice-check" aria-hidden="true">✓</span>
+            <span class="source-badge"></span>
+          </button>
+          <button id="choiceB" class="choice-card" type="button" data-choice="B" aria-pressed="false">
+            <span class="choice-letter">B</span>
+            <span class="choice-copy"></span>
+            <span class="choice-check" aria-hidden="true">✓</span>
+            <span class="source-badge"></span>
+          </button>
+        </section>
+
+        <button id="choiceNeither" class="neither-button" type="button" data-choice="N" aria-pressed="false">
+          <span class="choice-letter">N</span>
+          Neither / about the same
+        </button>
+
+        <label class="notes-field" for="notes">
+          <span>Optional note</span>
+          <textarea id="notes" rows="2" placeholder="What felt right or wrong?"></textarea>
+        </label>
+
+        <footer class="case-footer">
+          <button id="backButton" class="button secondary" type="button">← Back</button>
+          <span class="keyboard-hint"><kbd>A</kbd> <kbd>B</kbd> <kbd>N</kbd> to choose</span>
+          <button id="nextButton" class="button primary" type="button" disabled>Next →</button>
+        </footer>
+      </section>
+
+      <section id="resultsView" class="results-view" hidden>
+        <nav id="resultsModeSwitch" class="mode-switch" aria-label="Evaluation set"></nav>
+        <p id="resultsModeDescription" class="mode-description"></p>
+
+        <div class="results-hero">
+          <span class="eyebrow">Blind review complete</span>
+          <h1 id="resultsTitle">So… did Luna pass?</h1>
+          <p id="resultsSummary">Your choices are compared against the real WhatsApp replies.</p>
+        </div>
+
+        <div class="score-grid">
+          <article class="score-card luna-card">
+            <span id="candidateOneLabel">Luna preferred</span>
+            <strong id="lunaScore">0</strong>
+            <small id="lunaRate">0% of decisive picks</small>
+          </article>
+          <article class="score-card human-card">
+            <span id="candidateTwoLabel">Real Roland preferred</span>
+            <strong id="humanScore">0</strong>
+            <small id="humanRate">0% of decisive picks</small>
+          </article>
+          <article class="score-card tie-card">
+            <span>Neither / tie</span>
+            <strong id="tieScore">0</strong>
+            <small>Cases without a winner</small>
+          </article>
+        </div>
+
+        <section class="breakdown-panel">
+          <div class="panel-title-row">
+            <h2>By conversation</h2>
+            <span id="breakdownLegend">Luna / Roland / Tie</span>
+          </div>
+          <div id="breakdown" class="breakdown"></div>
+        </section>
+
+        <div class="results-actions">
+          <button id="reviewButton" class="button secondary" type="button">Review every answer</button>
+          <button id="downloadButton" class="button primary" type="button">Download results</button>
+          <button id="resetButton" class="text-button" type="button">Reset test</button>
+        </div>
+      </section>
+
+      <section id="builderView" class="builder-view" hidden>
+        <div class="builder-hero">
+          <span class="eyebrow">Prompt builder</span>
+          <h1>What would Roland say?</h1>
+          <p>Retrieve similar WhatsApp moments, inspect the complete prompt, then ask Luna for a reply.</p>
+        </div>
+
+        <form id="promptForm" class="builder-form">
+          <div class="builder-controls">
+            <label class="builder-field">
+              <span>Conversation</span>
+              <select id="promptConversation" required></select>
+            </label>
+            <label class="builder-field compact-field">
+              <span>Examples</span>
+              <select id="promptLimit">
+                <option value="3">3</option>
+                <option value="5" selected>5</option>
+                <option value="8">8</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="builder-field">
+            <span>Current conversation</span>
+            <textarea id="promptQuery" rows="12" maxlength="20000" required placeholder="Family A: first message&#10;Roland: my reply&#10;Family A: next message&#10;…paste the latest 10–20 messages, ending with the message Roland should answer"></textarea>
+            <small class="field-help">Prefix every turn with the speaker, for example <code>Family A:</code> and <code>Roland:</code>. The latest 20 messages are kept.</small>
+          </label>
+
+          <div class="builder-actions">
+            <button id="buildPromptButton" class="button secondary" type="submit">Build prompt</button>
+            <button id="generateButton" class="button primary" type="button">Generate with Luna →</button>
+            <span id="builderStatus" class="builder-status" role="status"></span>
+          </div>
+          <p class="privacy-note">Building is local. Generating sends the current conversation and clearly marked historical examples to OpenAI with <code>store=False</code>.</p>
+        </form>
+
+        <div id="builderError" class="builder-error" role="alert" hidden></div>
+
+        <section id="replyPanel" class="reply-panel" hidden>
+          <div class="panel-title-row">
+            <h2>Luna’s reply</h2>
+            <button id="copyReplyButton" class="copy-button" type="button">Copy</button>
+          </div>
+          <div id="generatedReply" class="generated-reply"></div>
+          <div id="replyMeta" class="reply-meta"></div>
+        </section>
+
+        <div id="promptOutput" class="prompt-output" hidden>
+          <section class="retrieval-panel">
+            <div class="panel-title-row">
+              <h2>Retrieved examples</h2>
+              <span id="retrievedCount">0 matches</span>
+            </div>
+            <div id="retrievedExamples" class="retrieved-examples"></div>
+          </section>
+
+          <details class="prompt-panel">
+            <summary>Inspect complete prompt</summary>
+            <div id="promptMessages" class="prompt-messages"></div>
+          </details>
+        </div>
+      </section>
+
+      <section id="errorView" class="error-card" hidden>
+        <h1>Review data is missing</h1>
+        <p>Run <code>uv run rolisz-bot build-review-app</code>, then reload this page.</p>
+      </section>
+    </main>
+
+    <script src="data.private.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Blind ratings of WhatsApp replies: would Roland send this?" />
+    <title>Would You Send This?</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="rate.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Back to Roland or Robot">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>
+          <strong>Would you send this?</strong>
+          <small>Blind reply ratings</small>
+        </span>
+      </a>
+      <div id="saveState" class="model-pill"><span></span> Loading…</div>
+    </header>
+
+    <main>
+      <section id="rateView" class="quiz-view" hidden>
+        <div class="progress-shell" aria-label="Rating progress">
+          <div class="progress-meta">
+            <span id="progressLabel">Case 1</span>
+            <span id="ratedLabel">0 cases done</span>
+          </div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+
+        <div class="case-heading">
+          <div>
+            <span id="conversationLabel" class="eyebrow">Conversation</span>
+            <h1>Would you send each of these?</h1>
+            <p id="momentLabel" class="moment"></p>
+          </div>
+          <span id="caseNumber" class="case-number">01</span>
+        </div>
+
+        <section class="context-panel" aria-labelledby="contextTitle">
+          <div class="panel-title-row">
+            <h2 id="contextTitle">Conversation so far</h2>
+            <span>Your next message is rated below</span>
+          </div>
+          <div id="conversation" class="conversation"></div>
+        </section>
+
+        <section id="replies" class="replies" aria-label="Candidate replies"></section>
+
+        <label class="notes-field" for="notes">
+          <span>Optional note</span>
+          <textarea id="notes" rows="2" placeholder="Anything that stood out?"></textarea>
+        </label>
+
+        <footer class="case-footer">
+          <button id="backButton" class="button secondary" type="button">← Back</button>
+          <span class="keyboard-hint">
+            <kbd>1</kbd>–<kbd>4</kbd> pick a reply · <kbd>S</kbd> send · <kbd>E</kbd> with edits ·
+            <kbd>N</kbd> wouldn't send · <kbd>→</kbd> next
+          </span>
+          <button id="nextButton" class="button primary" type="button" disabled>Next →</button>
+        </footer>
+      </section>
+
+      <section id="resultsView" class="results-view" hidden>
+        <div class="results-hero">
+          <span class="eyebrow">All cases rated</span>
+          <h1>How did each source do?</h1>
+          <p>Score: would send = 2, with edits = 1, wouldn't send = 0, averaged per case. Your real replies were rated blind alongside the models.</p>
+        </div>
+        <section class="context-panel">
+          <div class="panel-title-row"><h2>By source</h2><span id="resultsCount"></span></div>
+          <div class="table-wrap"><table id="sourceTable" class="rating-table"></table></div>
+        </section>
+        <section class="context-panel spaced">
+          <div class="panel-title-row"><h2>Average score by chat</h2><span>2 = would send</span></div>
+          <div class="table-wrap"><table id="chatTable" class="rating-table"></table></div>
+        </section>
+        <div class="results-actions">
+          <button id="reviewButton" class="button secondary" type="button">Go through cases with sources</button>
+          <button id="downloadButton" class="button primary" type="button">Download ratings JSON</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="rating.private.js?v=6"></script>
+    <script src="rate.js?v=2"></script>
+  </body>
+</html>

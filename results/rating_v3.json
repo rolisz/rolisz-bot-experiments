@@ -1,0 +1,287 @@
+{
+  "set_id": "rating_v3",
+  "ratings": {
+    "case_001": {
+      "human": "send",
+      "luna": "send",
+      "qwen38": "send",
+      "gemma_v3": "send"
+    },
+    "case_002": {
+      "human": "send",
+      "luna": "send",
+      "qwen38": "send",
+      "gemma_v3": "send"
+    },
+    "case_004": {
+      "gemma_v3": "send",
+      "qwen38": "edit",
+      "human": "send",
+      "luna": "send"
+    },
+    "case_005": {
+      "human": "send",
+      "qwen38": "send",
+      "luna": "send",
+      "gemma_v3": "send"
+    },
+    "case_006": {
+      "qwen38": "send",
+      "luna": "send",
+      "human": "send",
+      "gemma_v3": "send"
+    },
+    "case_007": {
+      "human": "send",
+      "luna": "send",
+      "gemma_v3": "send",
+      "qwen38": "send"
+    },
+    "case_008": {
+      "human": "send",
+      "gemma_v3": "send",
+      "qwen38": "send",
+      "luna": "send"
+    },
+    "case_009": {
+      "qwen38": "no",
+      "luna": "no",
+      "human": "send",
+      "gemma_v3": "send"
+    },
+    "case_010": {
+      "qwen38": "send",
+      "luna": "send",
+      "human": "send",
+      "gemma_v3": "send"
+    },
+    "case_012": {
+      "qwen38": "send",
+      "luna": "send",
+      "human": "send",
+      "gemma_v3": "send"
+    },
+    "case_014": {
+      "gemma_v3": "no",
+      "qwen38": "no",
+      "luna": "no",
+      "human": "send"
+    },
+    "case_016": {
+      "gemma_v3": "send",
+      "qwen38": "no",
+      "human": "send",
+      "luna": "no"
+    },
+    "case_017": {
+      "qwen38": "send",
+      "human": "send",
+      "gemma_v3": "send",
+      "luna": "send"
+    },
+    "case_019": {
+      "luna": "send",
+      "qwen38": "edit",
+      "gemma_v3": "send",
+      "human": "send"
+    },
+    "case_020": {
+      "gemma_v3": "send",
+      "luna": "no",
+      "qwen38": "send",
+      "human": "send"
+    },
+    "case_022": {
+      "human": "send",
+      "qwen38": "send",
+      "gemma_v3": "send",
+      "luna": "send"
+    },
+    "case_023": {
+      "gemma_v3": "send",
+      "human": "send",
+      "luna": "send",
+      "qwen38": "no"
+    },
+    "case_024": {
+      "qwen38": "send",
+      "human": "send",
+      "luna": "send",
+      "gemma_v3": "send"
+    },
+    "case_026": {
+      "luna": "send",
+      "gemma_v3": "send",
+      "human": "no",
+      "qwen38": "no"
+    },
+    "case_027": {
+      "qwen38": "no",
+      "gemma_v3": "no",
+      "human": "send",
+      "luna": "no"
+    },
+    "case_028": {
+      "qwen38": "no",
+      "gemma_v3": "no",
+      "luna": "no",
+      "human": "send"
+    },
+    "case_029": {
+      "qwen38": "send",
+      "gemma_v3": "send",
+      "human": "send",
+      "luna": "send"
+    },
+    "case_031": {
+      "luna": "send",
+      "gemma_v3": "send",
+      "human": "send",
+      "qwen38": "send"
+    },
+    "case_032": {
+      "human": "send",
+      "luna": "send",
+      "gemma_v3": "edit",
+      "qwen38": "send"
+    },
+    "case_033": {
+      "gemma_v3": "no",
+      "qwen38": "send",
+      "luna": "send",
+      "human": "send"
+    },
+    "case_034": {
+      "gemma_v3": "send",
+      "luna": "send",
+      "qwen38": "send",
+      "human": "send"
+    },
+    "case_035": {
+      "human": "send",
+      "qwen38": "send",
+      "gemma_v3": "send",
+      "luna": "send"
+    },
+    "case_037": {
+      "human": "send",
+      "gemma_v3": "no",
+      "luna": "no",
+      "qwen38": "no"
+    },
+    "case_038": {
+      "human": "send",
+      "luna": "send",
+      "gemma_v3": "send",
+      "qwen38": "send"
+    },
+    "case_040": {
+      "gemma_v3": "send",
+      "human": "send",
+      "luna": "send",
+      "qwen38": "send"
+    },
+    "case_042": {
+      "luna": "send",
+      "gemma_v3": "no",
+      "human": "send",
+      "qwen38": "send"
+    },
+    "case_043": {
+      "human": "send",
+      "qwen38": "no",
+      "luna": "no",
+      "gemma_v3": "no"
+    },
+    "case_044": {
+      "human": "send",
+      "luna": "no",
+      "gemma_v3": "send",
+      "qwen38": "no"
+    },
+    "case_045": {
+      "qwen38": "send",
+      "human": "send",
+      "luna": "send",
+      "gemma_v3": "no"
+    },
+    "case_046": {
+      "gemma_v3": "send",
+      "luna": "send",
+      "qwen38": "send",
+      "human": "send"
+    },
+    "case_047": {
+      "luna": "send",
+      "gemma_v3": "no",
+      "human": "send",
+      "qwen38": "send"
+    },
+    "case_049": {
+      "gemma_v3": "send",
+      "human": "send",
+      "luna": "send",
+      "qwen38": "send"
+    },
+    "case_051": {
+      "gemma_v3": "no",
+      "human": "send",
+      "luna": "send",
+      "qwen38": "send"
+    },
+    "case_052": {
+      "human": "send",
+      "gemma_v3": "no",
+      "qwen38": "send",
+      "luna": "send"
+    },
+    "case_053": {
+      "luna": "send",
+      "qwen38": "send",
+      "human": "send",
+      "gemma_v3": "send"
+    },
+    "case_054": {
+      "human": "send",
+      "gemma_v3": "send",
+      "qwen38": "edit",
+      "luna": "send"
+    },
+    "case_055": {
+      "human": "send",
+      "gemma_v3": "send",
+      "qwen38": "no",
+      "luna": "send"
+    },
+    "case_056": {
+      "qwen38": "send",
+      "luna": "send",
+      "gemma_v3": "send",
+      "human": "send"
+    },
+    "case_057": {
+      "qwen38": "send",
+      "gemma_v3": "send",
+      "human": "send",
+      "luna": "send"
+    },
+    "case_058": {
+      "gemma_v3": "send",
+      "human": "send",
+      "qwen38": "no",
+      "luna": "send"
+    },
+    "case_059": {
+      "luna": "no",
+      "qwen38": "send",
+      "human": "send",
+      "gemma_v3": "send"
+    },
+    "case_060": {
+      "qwen38": "send",
+      "gemma_v3": "send",
+      "human": "send",
+      "luna": "send"
+    }
+  }
+}

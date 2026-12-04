@@ -1,0 +1,365 @@
+{
+  "set_id": "rating_v1",
+  "ratings": {
+    "case_001": {
+      "human": "send",
+      "batch1": "no",
+      "batch8": "no",
+      "luna": "send"
+    },
+    "case_002": {
+      "luna": "send",
+      "batch1": "no",
+      "batch8": "no",
+      "human": "send"
+    },
+    "case_003": {
+      "batch8": "no",
+      "batch1": "no",
+      "human": "send",
+      "luna": "send"
+    },
+    "case_004": {
+      "luna": "send",
+      "human": "send",
+      "batch8": "send",
+      "batch1": "no"
+    },
+    "case_005": {
+      "luna": "send",
+      "human": "send",
+      "batch8": "no",
+      "batch1": "send"
+    },
+    "case_006": {
+      "luna": "send",
+      "batch8": "no",
+      "human": "send",
+      "batch1": "no"
+    },
+    "case_007": {
+      "batch8": "no",
+      "human": "send",
+      "luna": "send",
+      "batch1": "send"
+    },
+    "case_008": {
+      "batch8": "no",
+      "luna": "send",
+      "batch1": "send",
+      "human": "send"
+    },
+    "case_009": {
+      "luna": "no",
+      "human": "send",
+      "batch1": "send",
+      "batch8": "no"
+    },
+    "case_010": {
+      "luna": "send",
+      "batch8": "no",
+      "human": "send",
+      "batch1": "no"
+    },
+    "case_011": {
+      "luna": "send",
+      "batch8": "no",
+      "human": "no",
+      "batch1": "send"
+    },
+    "case_012": {
+      "batch1": "no",
+      "batch8": "send",
+      "luna": "send",
+      "human": "send"
+    },
+    "case_013": {
+      "batch1": "no",
+      "batch8": "no",
+      "luna": "send",
+      "human": "send"
+    },
+    "case_014": {
+      "human": "send",
+      "batch8": "no",
+      "luna": "send",
+      "batch1": "no"
+    },
+    "case_015": {
+      "human": "send",
+      "luna": "send",
+      "batch1": "send",
+      "batch8": "no"
+    },
+    "case_016": {
+      "luna": "no",
+      "batch1": "no",
+      "batch8": "no",
+      "human": "no"
+    },
+    "case_017": {
+      "human": "send",
+      "batch8": "no",
+      "batch1": "no",
+      "luna": "send"
+    },
+    "case_018": {
+      "batch8": "no",
+      "batch1": "no",
+      "luna": "send",
+      "human": "send"
+    },
+    "case_019": {
+      "human": "send",
+      "batch1": "no",
+      "luna": "send",
+      "batch8": "no"
+    },
+    "case_020": {
+      "batch8": "no",
+      "luna": "send",
+      "batch1": "send",
+      "human": "send"
+    },
+    "case_021": {
+      "batch1": "no",
+      "batch8": "no",
+      "luna": "send",
+      "human": "send"
+    },
+    "case_022": {
+      "human": "send",
+      "batch1": "no",
+      "batch8": "no",
+      "luna": "send"
+    },
+    "case_023": {
+      "batch8": "no",
+      "human": "no",
+      "batch1": "no",
+      "luna": "send"
+    },
+    "case_024": {
+      "luna": "send",
+      "human": "send",
+      "batch1": "no",
+      "batch8": "no"
+    },
+    "case_025": {
+      "batch1": "no",
+      "batch8": "no",
+      "human": "send",
+      "luna": "no"
+    },
+    "case_026": {
+      "batch1": "no",
+      "luna": "send",
+      "human": "no",
+      "batch8": "no"
+    },
+    "case_027": {
+      "luna": "edit",
+      "batch1": "no",
+      "batch8": "no",
+      "human": "send"
+    },
+    "case_028": {
+      "batch1": "send",
+      "batch8": "no",
+      "human": "send",
+      "luna": "no"
+    },
+    "case_029": {
+      "batch8": "no",
+      "luna": "send",
+      "human": "send",
+      "batch1": "no"
+    },
+    "case_030": {
+      "batch8": "no",
+      "batch1": "no",
+      "luna": "send",
+      "human": "send"
+    },
+    "case_031": {
+      "luna": "send",
+      "batch1": "send",
+      "batch8": "no",
+      "human": "send"
+    },
+    "case_032": {
+      "batch1": "send",
+      "luna": "send",
+      "human": "send",
+      "batch8": "no"
+    },
+    "case_033": {
+      "batch1": "no",
+      "human": "send",
+      "batch8": "no",
+      "luna": "send"
+    },
+    "case_034": {
+      "batch8": "no",
+      "luna": "send",
+      "batch1": "no",
+      "human": "send"
+    },
+    "case_035": {
+      "human": "send",
+      "batch8": "send",
+      "luna": "send",
+      "batch1": "send"
+    },
+    "case_036": {
+      "human": "send",
+      "batch1": "no",
+      "luna": "send",
+      "batch8": "no"
+    },
+    "case_037": {
+      "human": "send",
+      "batch1": "send",
+      "batch8": "send",
+      "luna": "send"
+    },
+    "case_038": {
+      "batch8": "send",
+      "luna": "send",
+      "human": "no",
+      "batch1": "no"
+    },
+    "case_039": {
+      "batch8": "no",
+      "luna": "send",
+      "human": "send",
+      "batch1": "no"
+    },
+    "case_040": {
+      "batch8": "no",
+      "human": "send",
+      "luna": "send",
+      "batch1": "send"
+    },
+    "case_041": {
+      "luna": "send",
+      "human": "send",
+      "batch1": "send",
+      "batch8": "no"
+    },
+    "case_042": {
+      "batch1": "no",
+      "human": "send",
+      "luna": "send",
+      "batch8": "send"
+    },
+    "case_043": {
+      "batch1": "send",
+      "batch8": "no",
+      "human": "send",
+      "luna": "send"
+    },
+    "case_044": {
+      "batch8": "no",
+      "batch1": "no",
+      "human": "no",
+      "luna": "no"
+    },
+    "case_045": {
+      "batch8": "no",
+      "human": "send",
+      "luna": "send",
+      "batch1": "no"
+    },
+    "case_046": {
+      "human": "send",
+      "batch8": "no",
+      "luna": "send",
+      "batch1": "no"
+    },
+    "case_047": {
+      "batch8": "send",
+      "luna": "send",
+      "batch1": "no",
+      "human": "send"
+    },
+    "case_048": {
+      "batch1": "no",
+      "human": "send",
+      "batch8": "no",
+      "luna": "send"
+    },
+    "case_049": {
+      "human": "send",
+      "batch1": "no",
+      "batch8": "no",
+      "luna": "send"
+    },
+    "case_050": {
+      "batch1": "no",
+      "batch8": "no",
+      "human": "send",
+      "luna": "send"
+    },
+    "case_051": {
+      "human": "send",
+      "batch8": "send",
+      "luna": "send",
+      "batch1": "no"
+    },
+    "case_052": {
+      "luna": "send",
+      "human": "send",
+      "batch8": "no",
+      "batch1": "send"
+    },
+    "case_053": {
+      "batch8": "no",
+      "luna": "send",
+      "batch1": "send",
+      "human": "send"
+    },
+    "case_054": {
+      "human": "send",
+      "luna": "send",
+      "batch1": "no",
+      "batch8": "no"
+    },
+    "case_055": {
+      "human": "send",
+      "batch8": "no",
+      "batch1": "no",
+      "luna": "send"
+    },
+    "case_056": {
+      "human": "send",
+      "luna": "send",
+      "batch1": "no",
+      "batch8": "no"
+    },
+    "case_057": {
+      "human": "send",
+      "luna": "send",
+      "batch1": "no",
+      "batch8": "send"
+    },
+    "case_058": {
+      "batch1": "no",
+      "luna": "send",
+      "batch8": "no",
+      "human": "send"
+    },
+    "case_059": {
+      "batch8": "no",
+      "luna": "send",
+      "batch1": "send",
+      "human": "send"
+    },
+    "case_060": {
+      "batch8": "send",
+      "luna": "send",
+      "batch1": "send",
+      "human": "send"
+    }
+  }
+}

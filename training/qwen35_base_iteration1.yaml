@@ -1,0 +1,32 @@
+model: models/Qwen3.5-4B-Base-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data
+seed: 42
+
+num_layers: 8
+batch_size: 1
+grad_accumulation_steps: 1
+iters: 1250
+max_seq_length: 512
+mask_prompt: true
+
+learning_rate: 5.0e-5
+val_batches: 25
+steps_per_report: 50
+steps_per_eval: 250
+save_every: 250
+resume_adapter_file: adapters/qwen35-base-iteration1/0000750_adapters.safetensors
+adapter_path: adapters/qwen35-base-iteration1-wandb
+clear_cache_threshold: 0
+report_to: wandb
+project_name: rolisz-bot
+wandb_group: qwen35-4b-base
+wandb_tags: [v1, lora-r8-8layers]
+wandb_notes: "Qwen3.5-4B-Base, first 2k steps (resumed at 750)."
+
+lora_parameters:
+  rank: 8
+  scale: 16.0
+  dropout: 0.0

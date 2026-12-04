@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Live WhatsApp conversation viewer, proposed replies, per-recipient toggles, and RLHF logging." />
+    <title>Live WhatsApp Assistant · rolisz_bot</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="live.css?v=2" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header live-header">
+      <a class="brand" href="live.html" aria-label="Live WhatsApp Assistant">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>
+          <strong>Live Assistant</strong>
+          <small>Read-only WhatsApp watcher + RLHF</small>
+        </span>
+      </a>
+      <nav class="live-nav" aria-label="Workspace views">
+        <button class="workspace-button active" type="button" data-tab="workspace">Conversations</button>
+        <button class="workspace-button" type="button" data-tab="contacts">All Recipients</button>
+        <button class="workspace-button" type="button" data-tab="rlhf">RLHF Log <span id="navDpoCount" class="nav-count">0</span></button>
+      </nav>
+      <div class="header-right">
+        <button id="testNotifyBtn" class="pill-button" type="button" title="Send a test macOS notification">
+          Test ping
+        </button>
+        <div id="statusPill" class="model-pill"><span id="statusDot"></span> Connecting…</div>
+      </div>
+    </header>
+
+    <main class="live-main">
+      <div id="dbAlert" class="live-alert" role="alert" hidden></div>
+
+      <!-- TWO-PANE CONVERSATION + DRAFTS WORKSPACE -->
+      <section id="tabWorkspace" class="workspace-grid">
+        <aside class="chat-sidebar" aria-label="Chats">
+          <div class="sidebar-top">
+            <input id="sidebarSearch" class="search-input full-width" type="search" placeholder="Search chats…" />
+            <div class="sidebar-filters">
+              <button type="button" class="filter-chip active" data-filter="active">Active &amp; Drafts</button>
+              <button type="button" class="filter-chip" data-filter="all">All DMs</button>
+            </div>
+          </div>
+          <div id="sidebarList" class="sidebar-list"></div>
+        </aside>
+
+        <section class="chat-stage" aria-label="Selected conversation">
+          <div id="stageEmpty" class="stage-empty">
+            <h2>Select a conversation</h2>
+            <p>Pick a chat on the left to view the live transcript, toggle Local / Luna drafting, and inspect or edit proposed replies.</p>
+          </div>
+
+          <div id="stageActive" class="stage-active" hidden>
+            <header class="stage-header">
+              <div class="stage-contact">
+                <h2 id="stageName">Contact</h2>
+                <span id="stageSub" class="muted-note"></span>
+              </div>
+              <div class="stage-controls">
+                <div id="stageModeGroup" class="mode-group"></div>
+                <label class="toggle-chip" title="Send macOS notification when a draft is ready">
+                  <input id="stageNotify" type="checkbox" />
+                  <span>Notify</span>
+                </label>
+                <button id="toggleProfileBtn" class="pill-button" type="button" title="View or refresh contact profile">Profile</button>
+                <button id="stageDraftNow" class="button primary small-btn" type="button">Draft now</button>
+              </div>
+            </header>
+
+            <section id="profileDrawer" class="profile-drawer" hidden>
+              <div class="profile-drawer-head">
+                <div>
+                  <strong>Contact profile</strong>
+                  <span id="profileUpdatedMeta" class="muted-note">Not generated yet</span>
+                </div>
+                <div class="profile-drawer-actions">
+                  <div id="profileSourceGroup" class="mode-group" title="Model used to build/refresh this contact's profile">
+                    <button type="button" class="mode-btn selected" data-profile-source="local">Local</button>
+                    <button type="button" class="mode-btn" data-profile-source="luna">Luna</button>
+                  </div>
+                  <button id="refreshProfileBtn" class="pill-button" type="button">Build / Refresh with AI</button>
+                  <button id="saveProfileBtn" class="button primary small-btn" type="button">Save profile</button>
+                </div>
+              </div>
+              <textarea id="profileTextarea" rows="5" placeholder="Auto-generated relationship, style, and recent topics for this person (also editable by hand). Included in the system prompt and auto-refreshed daily when new messages arrive."></textarea>
+            </section>
+
+            <div class="stage-style-bar">
+              <input id="stageStyleNote" class="style-note-input" type="text" placeholder="Optional per-contact style note (e.g. casual RO, no diacritics, short replies)…" />
+              <button id="stageSaveNote" class="pill-button" type="button">Save note</button>
+            </div>
+
+            <div id="chatMessages" class="chat-messages"></div>
+
+            <section class="proposals-dock" aria-label="Proposed replies">
+              <div class="proposals-head">
+                <div class="proposals-title">
+                  <strong>Proposed replies</strong>
+                  <span id="proposalMeta" class="muted-note"></span>
+                </div>
+                <div class="proposals-actions-top">
+                  <label class="toggle-chip">
+                    <input id="showAllDraftsToggle" type="checkbox" checked />
+                    <span>Show history</span>
+                  </label>
+                  <label class="toggle-chip">
+                    <input id="showShadowToggle" type="checkbox" checked />
+                    <span>Show shadow local</span>
+                  </label>
+                  <button id="regenerateBtn" class="pill-button" type="button">Regenerate</button>
+                </div>
+              </div>
+
+              <div id="proposalsStrip" class="proposals-strip"></div>
+
+              <div class="composer-box">
+                <textarea id="composerInput" rows="2" placeholder="Click a proposed reply above to load it here, tweak if needed, then Copy &amp; Open WhatsApp (⌘↵)…"></textarea>
+                <div class="composer-footer">
+                  <span class="muted-note"><kbd>⌘</kbd>+<kbd>↵</kbd> Copy &amp; Open WhatsApp</span>
+                  <div class="composer-buttons">
+                    <button id="copyOnlyBtn" class="pill-button" type="button">Copy</button>
+                    <button id="copyOpenBtn" class="button primary small-btn" type="button">Copy &amp; Open WhatsApp</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <!-- ALL RECIPIENTS TAB -->
+      <section id="tabContacts" class="tab-panel" hidden>
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>Per-recipient controls</h2>
+            <span class="muted-note">All chats default to <strong>Off</strong> until you opt them in</span>
+          </div>
+          <div class="toolbar-right">
+            <input id="contactSearch" class="search-input" type="search" placeholder="Filter contacts…" />
+            <label class="toggle-chip">
+              <input id="includeGroupsToggle" type="checkbox" />
+              <span>Show groups</span>
+            </label>
+          </div>
+        </div>
+        <div id="contactsList" class="contacts-list"></div>
+      </section>
+
+      <!-- RLHF TAB -->
+      <section id="tabRlhf" class="tab-panel" hidden>
+        <section class="stats-strip" aria-label="RLHF summary">
+          <article class="mini-stat"><span>Enabled chats</span><strong id="statEnabled">0</strong></article>
+          <article class="mini-stat"><span>Pending drafts</span><strong id="statPending">0</strong></article>
+          <article class="mini-stat"><span>Accepted</span><strong id="statAccepted">0</strong></article>
+          <article class="mini-stat"><span>Edited (gold)</span><strong id="statEdited">0</strong></article>
+          <article class="mini-stat"><span>DPO pairs ready</span><strong id="statDpo">0</strong></article>
+        </section>
+
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <h2>Captured preference pairs</h2>
+            <span class="muted-note">Draft vs. what you actually sent in WhatsApp</span>
+          </div>
+          <div class="toolbar-right">
+            <a class="button primary small-btn" href="/api/rlhf/export">Download DPO JSONL</a>
+          </div>
+        </div>
+        <div id="rlhfList" class="drafts-list"></div>
+      </section>
+    </main>
+
+    <div id="hoverPopover" class="hover-popover" hidden></div>
+
+    <div id="inspectorModal" class="inspector-backdrop" hidden>
+      <div class="inspector-dialog" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
+        <header class="inspector-header">
+          <div>
+            <h3 id="inspectorTitle">What the model saw</h3>
+            <span id="inspectorSub" class="muted-note"></span>
+          </div>
+          <button id="closeInspectorBtn" class="pill-button" type="button">Close (Esc)</button>
+        </header>
+        <div id="inspectorBody" class="inspector-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <script src="live.js?v=2"></script>
+  </body>
+</html>

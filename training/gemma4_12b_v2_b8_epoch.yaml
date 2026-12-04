@@ -1,0 +1,44 @@
+# v2 recipe, one epoch at batch 8. Batch 8 makes the loss token-weighted, which in a
+# 2,000-example test brought reply lengths to Roland's distribution (median 21 vs 22;
+# batch 1 gave 13) at the same loss. Batch 16 runs out of memory; checkpointing is required at 8.
+model: models/gemma-4-12B-it-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data_v2
+
+seed: 46
+num_layers: -1
+batch_size: 8
+grad_accumulation_steps: 1
+grad_checkpoint: true
+# 25,852 examples / 8 = 3,232 steps; about 0.43 examples/s, so roughly 17 h plus evals.
+iters: 3232
+max_seq_length: 1024
+mask_prompt: true
+
+# 2e-5 was stable at batch 8 for 250 steps; 5e-5 diverged at batch 1.
+learning_rate: 2.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 100
+  warmup_init: 1.0e-6
+  arguments: [2.0e-5, 3232, 2.0e-6]
+
+val_batches: 40
+steps_per_report: 10
+steps_per_eval: 500
+save_every: 250
+adapter_path: adapters/gemma4-12b-v2-b8-epoch
+clear_cache_threshold: 0
+
+report_to: wandb
+project_name: rolisz-bot
+wandb_group: gemma4-12b-it
+wandb_tags: [v2, batch8, lora-r16-all, 1024tok]
+wandb_notes: "One epoch at batch 8, lr 2e-5. Token-weighted batches fixed short replies in the 2k-example test."
+
+lora_parameters:
+  rank: 16
+  scale: 16.0
+  dropout: 0.0

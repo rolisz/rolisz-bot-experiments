@@ -1,0 +1,34 @@
+# v3 smoke test: 12 steps on Qwen3.8-27B-4bit to verify memory, speed, loss, and sample quality.
+model: models/Qwen3.8-27B-4bit
+train: true
+fine_tune_type: lora
+optimizer: adam
+data: artifacts/mlx_data_v3
+
+seed: 42
+num_layers: 32
+batch_size: 1
+grad_accumulation_steps: 4
+grad_checkpoint: true
+iters: 12
+max_seq_length: 768
+mask_prompt: true
+
+learning_rate: 1.0e-5
+lr_schedule:
+  name: cosine_decay
+  warmup: 3
+  warmup_init: 1.0e-6
+  arguments: [1.0e-5, 12, 1.0e-6]
+
+val_batches: 20
+steps_per_report: 4
+steps_per_eval: 12
+save_every: 12
+adapter_path: adapters/qwen38-27b-v3-smoke
+clear_cache_threshold: 0
+
+lora_parameters:
+  rank: 8
+  scale: 16.0
+  dropout: 0.05

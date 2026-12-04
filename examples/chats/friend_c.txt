@@ -1,0 +1,48 @@
+[01.01.2026, 12:00:00] Friend C: Elmegyunk setalni?
+[01.01.2026, 12:01:00] Roland Szabo: Igen, ebed utan jo lenne.
+[01.01.2026, 12:02:00] Friend C: Hozzak kavet?
+[01.01.2026, 12:03:00] Roland Szabo: Persze, en hozok ket poharat.
+[01.01.2026, 12:04:00] Friend C: Egykor talalkozunk a bejaratnal?
+[01.01.2026, 12:05:00] Roland Szabo: Rendben, ott talalkozunk egykor.
+[02.01.2026, 12:00:00] Friend C: Elmegyunk setalni?
+[02.01.2026, 12:01:00] Roland Szabo: Igen, ebed utan jo lenne.
+[02.01.2026, 12:02:00] Friend C: Hozzak kavet?
+[02.01.2026, 12:03:00] Roland Szabo: Persze, en hozok ket poharat.
+[02.01.2026, 12:04:00] Friend C: Egykor talalkozunk a bejaratnal?
+[02.01.2026, 12:05:00] Roland Szabo: Rendben, ott talalkozunk egykor.
+[03.01.2026, 12:00:00] Friend C: Elmegyunk setalni?
+[03.01.2026, 12:01:00] Roland Szabo: Igen, ebed utan jo lenne.
+[03.01.2026, 12:02:00] Friend C: Hozzak kavet?
+[03.01.2026, 12:03:00] Roland Szabo: Persze, en hozok ket poharat.
+[03.01.2026, 12:04:00] Friend C: Egykor talalkozunk a bejaratnal?
+[03.01.2026, 12:05:00] Roland Szabo: Rendben, ott talalkozunk egykor.
+[04.01.2026, 12:00:00] Friend C: Elmegyunk setalni?
+[04.01.2026, 12:01:00] Roland Szabo: Igen, ebed utan jo lenne.
+[04.01.2026, 12:02:00] Friend C: Hozzak kavet?
+[04.01.2026, 12:03:00] Roland Szabo: Persze, en hozok ket poharat.
+[04.01.2026, 12:04:00] Friend C: Egykor talalkozunk a bejaratnal?
+[04.01.2026, 12:05:00] Roland Szabo: Rendben, ott talalkozunk egykor.
+[05.01.2026, 12:00:00] Friend C: Elmegyunk setalni?
+[05.01.2026, 12:01:00] Roland Szabo: Igen, ebed utan jo lenne.
+[05.01.2026, 12:02:00] Friend C: Hozzak kavet?
+[05.01.2026, 12:03:00] Roland Szabo: Persze, en hozok ket poharat.
+[05.01.2026, 12:04:00] Friend C: Egykor talalkozunk a bejaratnal?
+[05.01.2026, 12:05:00] Roland Szabo: Rendben, ott talalkozunk egykor.
+[06.01.2026, 12:00:00] Friend C: Elmegyunk setalni?
+[06.01.2026, 12:01:00] Roland Szabo: Igen, ebed utan jo lenne.
+[06.01.2026, 12:02:00] Friend C: Hozzak kavet?
+[06.01.2026, 12:03:00] Roland Szabo: Persze, en hozok ket poharat.
+[06.01.2026, 12:04:00] Friend C: Egykor talalkozunk a bejaratnal?
+[06.01.2026, 12:05:00] Roland Szabo: Rendben, ott talalkozunk egykor.
+[07.01.2026, 12:00:00] Friend C: Elmegyunk setalni?
+[07.01.2026, 12:01:00] Roland Szabo: Igen, ebed utan jo lenne.
+[07.01.2026, 12:02:00] Friend C: Hozzak kavet?
+[07.01.2026, 12:03:00] Roland Szabo: Persze, en hozok ket poharat.
+[07.01.2026, 12:04:00] Friend C: Egykor talalkozunk a bejaratnal?
+[07.01.2026, 12:05:00] Roland Szabo: Rendben, ott talalkozunk egykor.
+[08.01.2026, 12:00:00] Friend C: Elmegyunk setalni?
+[08.01.2026, 12:01:00] Roland Szabo: Igen, ebed utan jo lenne.
+[08.01.2026, 12:02:00] Friend C: Hozzak kavet?
+[08.01.2026, 12:03:00] Roland Szabo: Persze, en hozok ket poharat.
+[08.01.2026, 12:04:00] Friend C: Egykor talalkozunk a bejaratnal?
+[08.01.2026, 12:05:00] Roland Szabo: Rendben, ott talalkozunk egykor.
